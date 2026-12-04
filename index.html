@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* 変数定義（ライト＆ナチュラルグリーンテーマ + 4つの背景画像） */
+        /* 変数定義（ライト＆ナチュラルグリーンテーマ + 背景画像4枚） */
         :root {
             --bg-light: #f8fafc;
             --card-light: #ffffff;
@@ -21,8 +21,8 @@
             --green-deep: #059669;
             --green-light: #dcfce7;
 
-            /* 背景画像4枚（お好みの画像パスやURLに変更してください） */
-            --bg-img-1: url('IMG_0623.jpng');
+            /* 背景画像4枚 */
+            --bg-img-1: url('bg-1.jpg');
             --bg-img-2: url('bg-2.jpg');
             --bg-img-3: url('bg-3.jpg');
             --bg-img-4: url('bg-4.jpg');
@@ -37,7 +37,7 @@
             position: relative;
         }
 
-        /* 4分割背景レイヤー（ページ全体に4枚の背景画像を配置） */
+        /* 4分割背景レイヤー */
         .multi-bg-layer {
             position: fixed;
             inset: 0;
@@ -62,46 +62,72 @@
             background: var(--bg-overlay);
         }
 
-        .bg-slot-1 { background-image: var(--bg-img-1); }
+        .bg-slot-1 { background-image: var(IMG_0326.jpeg); }
         .bg-slot-2 { background-image: var(--bg-img-2); }
         .bg-slot-3 { background-image: var(--bg-img-3); }
         .bg-slot-4 { background-image: var(--bg-img-4); }
 
-        /* セクション個別背景用ヘルパークラス（必要に応じて各sectionに付与可能） */
-        .section-bg-1,
-        .section-bg-2,
-        .section-bg-3,
-        .section-bg-4 {
-            position: relative;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            border-radius: 1rem;
-            padding: 1rem;
-        }
-        .section-bg-1 { background-image: var(--bg-img-1); }
-        .section-bg-2 { background-image: var(--bg-img-2); }
-        .section-bg-3 { background-image: var(--bg-img-3); }
-        .section-bg-4 { background-image: var(--bg-img-4); }
-
-        .section-bg-1::before,
-        .section-bg-2::before,
-        .section-bg-3::before,
-        .section-bg-4::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: var(--bg-overlay);
-            z-index: 0;
+        /* ファイル形式の写真フォルダ枠 */
+        .file-folder-card {
+            padding-top: 1.35rem;
+            transition: transform 0.2s ease;
         }
 
-        .section-bg-1 > *,
-        .section-bg-2 > *,
-        .section-bg-3 > *,
-        .section-bg-4 > * {
-            position: relative;
-            z-index: 1;
+        .file-folder-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .file-folder-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            border-bottom: none;
+            color: #047857;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.35rem 0.9rem;
+            border-radius: 0.65rem 0.65rem 0 0;
+            margin-left: 0.65rem;
+        }
+
+        .file-folder-box {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #a7f3d0;
+            border-radius: 0 0.9rem 0.9rem 0.9rem;
+            padding: 0.85rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        }
+
+        .file-folder-preview {
+            aspect-ratio: 16 / 10;
+            width: 100%;
+            border-radius: 0.6rem;
+            border: 1.5px dashed #cbd5e1;
+            background: #f8fafc;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-folder-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .file-folder-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+            padding-top: 0.55rem;
+            border-top: 1px solid #f1f5f9;
+            font-size: 0.75rem;
+            color: #475569;
         }
 
         section {
@@ -151,7 +177,7 @@
 </head>
 <body class="antialiased">
 
-    <!-- 4枚の背景画像レイヤー -->
+    <!-- 背景画像4枚レイヤー -->
     <div class="multi-bg-layer" aria-hidden="true">
         <div class="multi-bg-tile bg-slot-1"></div>
         <div class="multi-bg-tile bg-slot-2"></div>
@@ -179,6 +205,7 @@
                 <a href="#background" class="nav-link">研究背景</a>
                 <a href="#applications" class="nav-link">使用用途</a>
                 <a href="#experiments" class="nav-link">実験</a>
+                <a href="#files" class="nav-link">写真ファイル</a>
                 <a href="#challenges" class="nav-link">課題と進捗</a>
             </nav>
             
@@ -250,7 +277,7 @@
 
                             <!-- 画像コンテナ -->
                             <div class="overflow-hidden rounded-lg bg-white border border-gray-200 p-2 shadow-inner flex items-center justify-center">
-                                <img src="IMG_0599.png" alt="SW0号 完成予想図スケッチ" class="w-full h-auto object-contain max-h-64 group-hover:scale-105 transition-transform duration-300">
+                                <img src="IMG_0598.png" alt="SW0号 完成予想図スケッチ" class="w-full h-auto object-contain max-h-64 group-hover:scale-105 transition-transform duration-300">
                             </div>
 
                             <!-- キャプション -->
@@ -353,6 +380,98 @@
                         <p class="text-gray-600 text-sm leading-relaxed">
                             模擬瓦礫や異なる角度の斜面（傾斜地）において、キャタピラ履帯による走破性能と段差乗り越えテストを実施。
                         </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ファイル形式の写真フォルダ枠 -->
+        <section id="files" class="space-y-4">
+            <div class="border-b border-gray-200 pb-4 flex items-center justify-between">
+                <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-3">
+                    <i class="fa-solid fa-folder-tree text-emerald-500"></i>
+                    <span class="text-green-gradient">写真ファイル</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="file-folder-card">
+                    <div class="file-folder-tab">
+                        <i class="fa-solid fa-folder"></i>
+                        <span>01_design</span>
+                    </div>
+                    <div class="file-folder-box">
+                        <div class="file-folder-preview">
+                            <!-- <img src="file1.jpg" alt="file1.jpg"> -->
+                            <span class="text-xs text-gray-400 flex flex-col items-center gap-1">
+                                <i class="fa-regular fa-file-image text-2xl text-emerald-400"></i>
+                                <span>IMG_001.JPG</span>
+                            </span>
+                        </div>
+                        <div class="file-folder-meta">
+                            <span><i class="fa-regular fa-file text-emerald-500 mr-1"></i>IMG_001.JPG</span>
+                            <span class="text-gray-400">JPG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="file-folder-card">
+                    <div class="file-folder-tab">
+                        <i class="fa-solid fa-folder"></i>
+                        <span>02_circuit</span>
+                    </div>
+                    <div class="file-folder-box">
+                        <div class="file-folder-preview">
+                            <!-- <img src="file2.jpg" alt="file2.jpg"> -->
+                            <span class="text-xs text-gray-400 flex flex-col items-center gap-1">
+                                <i class="fa-regular fa-file-image text-2xl text-emerald-400"></i>
+                                <span>IMG_002.JPG</span>
+                            </span>
+                        </div>
+                        <div class="file-folder-meta">
+                            <span><i class="fa-regular fa-file text-emerald-500 mr-1"></i>IMG_002.JPG</span>
+                            <span class="text-gray-400">JPG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="file-folder-card">
+                    <div class="file-folder-tab">
+                        <i class="fa-solid fa-folder"></i>
+                        <span>03_build</span>
+                    </div>
+                    <div class="file-folder-box">
+                        <div class="file-folder-preview">
+                            <!-- <img src="file3.jpg" alt="file3.jpg"> -->
+                            <span class="text-xs text-gray-400 flex flex-col items-center gap-1">
+                                <i class="fa-regular fa-file-image text-2xl text-emerald-400"></i>
+                                <span>IMG_003.JPG</span>
+                            </span>
+                        </div>
+                        <div class="file-folder-meta">
+                            <span><i class="fa-regular fa-file text-emerald-500 mr-1"></i>IMG_003.JPG</span>
+                            <span class="text-gray-400">JPG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="file-folder-card">
+                    <div class="file-folder-tab">
+                        <i class="fa-solid fa-folder"></i>
+                        <span>04_test</span>
+                    </div>
+                    <div class="file-folder-box">
+                        <div class="file-folder-preview">
+                            <!-- <img src="file4.jpg" alt="file4.jpg"> -->
+                            <span class="text-xs text-gray-400 flex flex-col items-center gap-1">
+                                <i class="fa-regular fa-file-image text-2xl text-emerald-400"></i>
+                                <span>IMG_004.JPG</span>
+                            </span>
+                        </div>
+                        <div class="file-folder-meta">
+                            <span><i class="fa-regular fa-file text-emerald-500 mr-1"></i>IMG_004.JPG</span>
+                            <span class="text-gray-400">JPG</span>
+                        </div>
                     </div>
                 </div>
             </div>
